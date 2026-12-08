@@ -111,6 +111,16 @@
   #bar{height:6px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:14px}
   #barfill{height:100%;width:0;background:linear-gradient(90deg,#5eaaff,#9be15d);transition:width .2s}
   #rot{position:fixed;left:0;right:0;bottom:8px;text-align:center;font-size:11px;opacity:.55;display:none}
+
+  /* شاشة الموبايل الطولية: ننزّل شريط الأسلحة تحت الشريط العلوي */
+  @media (max-aspect-ratio: 1/1){
+    #center-top{top:calc(64px + env(safe-area-inset-top))}
+    .wbtn{width:42px;height:26px;font-size:10px;border-radius:7px}
+    #weapons{gap:4px}
+    #hpwrap{width:118px}
+    #topbar .chip{padding:5px 8px;font-size:11px}
+    #ammo{font-size:13px}
+  }
   @media (orientation:portrait){ #rot{display:block} }
 </style>
 </head>
@@ -197,6 +207,6 @@
     document.getElementById('loadmsg').textContent = 'محتاج نت عشان يفتح — قفل الـ CDN';
   }
 </script>
-<script src="game.js?v=3"></script>
+<script src="game.js?v=4"></script>
 </body>
 </html>
