@@ -987,6 +987,30 @@
       return playerStateName();
     },
     fire: shoot,
-    weapon: switchWeapon
+    weapon: switchWeapon,
+    debugBots: function () {
+      return bots.map(function (b) {
+        return { pos: [Math.round(b.pos.x), Math.round(b.pos.z)], hp: b.hp, dead: b.dead };
+      });
+    },
+    aimAtBot: function (i) {
+      var b = bots[i || 0];
+      if (!b) return null;
+      var d = new T.Vector3().subVectors(b.pos, player.pos);
+      camYaw = Math.atan2(d.x, d.z);
+      camPitch = 0.02;
+      return [Math.round(d.x), Math.round(d.z)];
+    },
+    hitTest: function () {
+      var b = bots[0];
+      if (!b) return 'no bot';
+      var from = camera.position.clone();
+      var dir = new T.Vector3().subVectors(b.pos.clone().setY(1.0), from).normalize();
+      raycaster.set(from, dir);
+      raycaster.far = 200;
+      var h = raycaster.intersectObjects(botMeshes(), true);
+      return { dist: Math.round(from.distanceTo(b.pos)), hits: h.length,
+        first: h[0] ? (h[0].object.type + ':' + (findBotByObject(h[0].object) ? 'bot' : 'na')) : null };
+    }
   };
 })();
